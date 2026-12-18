@@ -3,295 +3,68 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#f5f9fc">
+<meta name="theme-color" content="#2457A6">
 <title>प्रश्नोत्तर डाउनलोड | Study Window</title>
 <style>
-:root{--blue:#155a9c;--blue-dark:#104675;--green:#21865b;--ink:#203247;--muted:#667789;--page:#f5f9fc;--line:#e3ebf1}
-*{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Devanagari","Mangal","Kohinoor Devanagari",sans-serif;line-height:1.55}
-.page{width:min(100% - 32px,760px);margin:0 auto}
-header{text-align:center;padding:34px 12px 24px}
-.brand{display:inline-block;color:var(--blue);font-size:15px;font-weight:800;letter-spacing:2.2px;margin-bottom:12px}
-h1{margin:0;color:#173c5d;font-size:clamp(25px,5vw,34px);line-height:1.25;font-weight:800}
-.subtitle{margin:10px 0 0;color:var(--muted);font-size:15px}
-.chapter-list{display:grid;gap:13px;padding:8px 0 30px}
-.chapter-card{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 3px 12px rgba(28,67,100,.045)}
-.pdf-icon{width:46px;height:46px;flex:0 0 46px;display:grid;place-items:center;border-radius:12px;background:#eaf5ef;color:var(--green)}
-.pdf-icon svg{width:25px;height:25px}
-.chapter-info{min-width:0;flex:1}
-.chapter-number{color:var(--green);font-size:12px;font-weight:800;margin-bottom:3px}
-.chapter-name{margin:0;font-size:16px;line-height:1.4;font-weight:700;color:#263d52}
-.download-btn{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:42px;padding:10px 13px;border-radius:10px;background:var(--blue);color:#fff;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
-.download-btn:hover,.download-btn:focus-visible{background:var(--blue-dark)}
-.download-btn svg{width:16px;height:16px}
-footer{border-top:1px solid var(--line);padding:20px 8px 28px;text-align:center;color:var(--muted);font-size:12px}
-.footer-brand{color:var(--blue);font-weight:800;letter-spacing:1.4px;margin-bottom:7px}
-.disclaimer{max-width:620px;margin:0 auto}
-@media(max-width:520px){.page{width:min(100% - 22px,760px)}header{padding-top:27px}.chapter-card{gap:10px;padding:13px 11px;border-radius:14px}.pdf-icon{width:40px;height:40px;flex-basis:40px}.chapter-name{font-size:14px}.download-btn{min-height:40px;padding:9px 10px;font-size:12px;gap:5px}}
-@media(max-width:360px){.chapter-card{flex-wrap:wrap}.chapter-info{flex-basis:calc(100% - 55px)}.download-btn{margin-left:50px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"Noto Sans Devanagari",sans-serif;background:#F4F7FB;color:#243247;line-height:1.6}
+header{background:linear-gradient(135deg,#2457A6,#3479C9);color:white;text-align:center;padding:25px 15px 30px}
+.brand{font-size:25px;font-weight:800;letter-spacing:1px}
+.brand-sub{font-size:12px;opacity:.9;letter-spacing:2px;margin-top:2px}
+.header-line{width:45px;height:3px;background:#A8E6C1;margin:15px auto;border-radius:5px}
+header h1{font-size:23px;margin-bottom:4px} header p{font-size:14px;opacity:.92}
+.container{max-width:760px;margin:22px auto;padding:0 15px}
+.intro{background:#EAF2FC;border:1px solid #D7E5F7;border-radius:13px;padding:15px;margin-bottom:20px}
+.intro h2{font-size:17px;color:#2457A6;margin-bottom:4px}.intro p{font-size:13px;color:#52647A}
+.section-title{font-size:17px;color:#2457A6;margin:20px 2px 12px}
+.chapter-list{display:flex;flex-direction:column;gap:11px}
+.chapter-card{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #E1E8F0;border-radius:13px;padding:13px;box-shadow:0 2px 7px rgba(30,60,90,.04)}
+.chapter-number{width:40px;height:40px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:11px;background:#E3F3E9;color:#278653;font-size:16px;font-weight:bold}
+.chapter-info{flex:1;min-width:0}.chapter-info h3{font-size:14px;font-weight:700;color:#263B50;line-height:1.5}
+.chapter-info p{font-size:11px;color:#7A8795;margin-top:2px}
+.download-btn{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:#E8F5ED;color:#247A48;border:1px solid #CDE8D6;padding:9px 11px;border-radius:9px;font-size:12px;font-weight:700;transition:.2s}
+.download-btn:active{transform:scale(.96);background:#D7EEDF}.download-btn svg{width:15px;height:15px}
+.disclaimer{background:#FFF9E9;border:1px solid #F1E5C4;border-radius:12px;padding:14px;margin-top:23px}
+.disclaimer h3{font-size:14px;color:#8A681F;margin-bottom:5px}.disclaimer p{font-size:12px;color:#756746}
+footer{text-align:center;padding:22px 12px;color:#7B8794;font-size:12px}footer strong{color:#2457A6}
+@media(max-width:430px){.chapter-card{gap:9px;padding:11px 9px}.chapter-info h3{font-size:12.5px}.download-btn{padding:8px 8px;font-size:11px}.chapter-number{width:35px;height:35px}}
 </style>
 </head>
 <body>
-<main class="page">
-<header>
-<div class="brand">STUDY WINDOW</div>
-<h1>प्रश्नोत्तर डाउनलोड</h1>
-<p class="subtitle">कक्षा 6 विज्ञान · NCERT आधारित</p>
-</header>
-<section class="chapter-list" aria-label="कक्षा 6 विज्ञान के अध्याय">
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 1</div>
-        <h2 class="chapter-name">विज्ञान का अनूठा संसार</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="1" aria-label="अध्याय 1 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 2</div>
-        <h2 class="chapter-name">सजीव जगत में विविधता</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="2" aria-label="अध्याय 2 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 3</div>
-        <h2 class="chapter-name">उचित आहार—स्वस्थ शरीर का आधार</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="3" aria-label="अध्याय 3 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 4</div>
-        <h2 class="chapter-name">चुंबकों को जानें</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="4" aria-label="अध्याय 4 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 5</div>
-        <h2 class="chapter-name">लंबाई एवं गति का मापन</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="5" aria-label="अध्याय 5 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 6</div>
-        <h2 class="chapter-name">हमारे आस-पास की सामग्री</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="6" aria-label="अध्याय 6 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 7</div>
-        <h2 class="chapter-name">ताप एवं उसका मापन</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="7" aria-label="अध्याय 7 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 8</div>
-        <h2 class="chapter-name">जल की विविध अवस्थाओं की यात्रा</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="8" aria-label="अध्याय 8 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 9</div>
-        <h2 class="chapter-name">दैनिक जीवन में पृथक्करण विधियाँ</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="9" aria-label="अध्याय 9 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 10</div>
-        <h2 class="chapter-name">सजीव—विशेषताओं का अन्वेषण</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="10" aria-label="अध्याय 10 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 11</div>
-        <h2 class="chapter-name">प्रकृति की अमूल्य संपदा</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="11" aria-label="अध्याय 11 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-
-    <article class="chapter-card">
-      <div class="pdf-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M7 3h7l5 5v13H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/>
-          <path d="M14 3v5h5M8 14h8M8 17h6"/>
-        </svg>
-      </div>
-      <div class="chapter-info">
-        <div class="chapter-number">अध्याय 12</div>
-        <h2 class="chapter-name">पृथ्वी से परे</h2>
-      </div>
-      <a class="download-btn" href="#" data-chapter="12" aria-label="अध्याय 12 की PDF डाउनलोड करें">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 3v12m-5-5 5 5 5-5M5 19h14"/>
-        </svg>
-        PDF डाउनलोड करें
-      </a>
-    </article>
-</section>
-<footer>
-<div class="footer-brand">STUDY WINDOW</div>
-<p class="disclaimer">यह सामग्री विद्यार्थियों की शैक्षणिक सहायता के उद्देश्य से तैयार की गई है। यह आधिकारिक NCERT ऐप नहीं है। किसी त्रुटि या संदेह की स्थिति में NCERT की पाठ्यपुस्तक अथवा अपने शिक्षक से पुष्टि करें।</p>
-</footer>
+<header><div class="brand">STUDY WINDOW</div><div class="brand-sub">LEARN • EXPLORE • GROW</div><div class="header-line"></div><h1>प्रश्नोत्तर डाउनलोड</h1><p>कक्षा 6 विज्ञान · NCERT आधारित</p></header>
+<main class="container">
+<section class="intro"><h2>अध्यायवार प्रश्न एवं समाधान</h2><p>अपने अध्याय का चयन करें और प्रश्नोत्तर PDF डाउनलोड करें। डाउनलोड की गई PDF को इंटरनेट के बिना भी पढ़ सकते हैं।</p></section>
+<h2 class="section-title">कक्षा 6 विज्ञान – 12 अध्याय</h2><div class="chapter-list" id="chapterList"></div>
+<section class="disclaimer"><h3>महत्वपूर्ण सूचना</h3><p>यह सामग्री विद्यार्थियों की शैक्षिक सहायता के उद्देश्य से तैयार की गई है। यह आधिकारिक NCERT ऐप नहीं है। किसी त्रुटि की स्थिति में NCERT की पाठ्यपुस्तक या अपने शिक्षक से पुष्टि करें। NCERT सामग्री के अधिकार उनके संबंधित स्वामियों के पास सुरक्षित हैं।</p></section>
 </main>
+<footer><strong>STUDY WINDOW</strong><br>कक्षा 6 विज्ञान · डिजिटल शिक्षण पहल<br>© Study Window</footer>
 <script>
-/* Google Drive में प्रत्येक PDF के लिए General access: Anyone with the link और भूमिका Viewer रखें।
-   फिर नीचे संबंधित अध्याय के सामने उसका शेयर URL पेस्ट करें। */
-const pdfLinks = {
-  1:"", 2:"", 3:"", 4:"", 5:"", 6:"",
-  7:"", 8:"", 9:"", 10:"", 11:"", 12:""
-};
-document.querySelectorAll("[data-chapter]").forEach((button)=>{
-  button.addEventListener("click",(event)=>{
-    const link=pdfLinks[button.dataset.chapter];
-    if(!link){
-      event.preventDefault();
-      alert("इस अध्याय की PDF का Google Drive लिंक अभी जोड़ा नहीं गया है।");
-      return;
-    }
-    button.href=link;
-    button.target="_blank";
-    button.rel="noopener noreferrer";
-  });
+const chapters = [
+["विज्ञान का अनूठा संसार","https://drive.google.com/file/d/1YTx7H94knObtQH94efEnIq8DU9B9r_2N/view?usp=sharing"],
+["सजीव जगत में विविधता","https://drive.google.com/file/d/1VDd0mrTZvoSjFpWExtBo_HEWM7rD_BZQ/view?usp=sharing"],
+["उचित आहार—स्वस्थ शरीर का आधार","https://drive.google.com/file/d/1VjlyU-SLlsbiWjVn76PZAsAilEf4oe90/view?usp=sharing"],
+["चुंबकों को जानें","https://drive.google.com/file/d/1fAnvf1_LgbjlIa5TdXDonD1IqfbM6dDr/view?usp=sharing"],
+["लंबाई एवं गति का मापन","https://drive.google.com/file/d/1mnNX4fQToUerCnMgqAoXlaRHo_-vMk-B/view?usp=sharing"],
+["हमारे आस-पास की सामग्री","https://drive.google.com/file/d/1xZYwJmTDd38eNMLkNd-ffKkcdnVY3Br9/view?usp=sharing"],
+["ताप एवं उसका मापन","https://drive.google.com/file/d/1jz7g8eNscLh1ANRNAoKxxutb1nPllAfq/view?usp=sharing"],
+["जल की विविध अवस्थाओं की यात्रा","https://drive.google.com/file/d/1lvEf5UHCVtAyF5j-edU0guK3VZw6yBo0/view?usp=sharing"],
+["दैनिक जीवन में पृथक्करण विधियाँ","https://drive.google.com/file/d/1ihibVSrlOEJk_SzpSPu18wNaHbLurs9y/view?usp=sharing"],
+["सजीव—विशेषताओं का अन्वेषण","https://drive.google.com/file/d/145t-cQw66I9MENiHAgztcYd_adDI8REX/view?usp=sharing"],
+["प्रकृति की अमूल्य संपदा","https://drive.google.com/file/d/1i6XnS5B2njOgE_RiYxLlzyj-Hkv5kjNo/view?usp=sharing"],
+["पृथ्वी से परे","https://drive.google.com/file/d/1pzX_-t6c06Xtn_4ZiOkFYam76TnklMuG/view?usp=sharing"]
+];
+const list=document.getElementById("chapterList");
+chapters.forEach((chapter,index)=>{
+ const card=document.createElement("div");card.className="chapter-card";
+ const number=document.createElement("div");number.className="chapter-number";number.textContent=index+1;
+ const info=document.createElement("div");info.className="chapter-info";
+ const title=document.createElement("h3");title.textContent=chapter[0];
+ const subtitle=document.createElement("p");subtitle.textContent="कक्षा 6 विज्ञान · अध्याय "+(index+1);
+ info.appendChild(title);info.appendChild(subtitle);
+ const link=document.createElement("a");link.className="download-btn";link.href=chapter[1];link.target="_blank";link.rel="noopener noreferrer";
+ link.setAttribute("aria-label","अध्याय "+(index+1)+" PDF डाउनलोड करें");
+ link.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>PDF डाउनलोड करें';
+ card.appendChild(number);card.appendChild(info);card.appendChild(link);list.appendChild(card);
 });
 </script>
 </body>
